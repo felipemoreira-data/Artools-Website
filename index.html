@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Premium Pen | Absolute Precision</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        stone: {
+                            50: '#fafaf9', 100: '#f5f5f4', 200: '#e7e5e4', 300: '#d6d3d1',
+                            400: '#a8a29e', 500: '#78716c', 600: '#57534e', 700: '#44403c',
+                            800: '#292524', 900: '#1c1917',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFFFFF;
+            color: #1C1917;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* Lenis smooth scrolling base styles */
+        html.lenis, html.lenis body {
+            height: auto;
+        }
+        .lenis.lenis-smooth {
+            scroll-behavior: auto !important;
+        }
+        .lenis.lenis-smooth [data-lenis-prevent] {
+            overscroll-behavior: contain;
+        }
+        .lenis.lenis-stopped {
+            overflow: hidden;
+        }
+        .lenis.lenis-scrolling iframe {
+            pointer-events: none;
+        }
+
+        /* Outline Text Style for Typography */
+        .text-outline {
+            color: transparent;
+            -webkit-text-stroke: 1.5px #1C1917;
+        }
+        
+        @media (min-width: 768px) {
+            .text-outline {
+                -webkit-text-stroke: 2.5px #1C1917;
+            }
+        }
+
+        /* Hide Scrollbar for clean UI */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-stone-900 selection:text-white bg-white">
+
+    <!-- The HERO section that will be Pinned -->
+    <section class="h-screen w-full relative overflow-hidden bg-white flex items-center" id="hero-pin">
+        
+        <!-- Full Screen Background Video (Completely Static) -->
+        <div class="absolute inset-0 w-full h-full z-0 pointer-events-none origin-center bg-stone-50 overflow-hidden" id="video-container">
+            <!-- Subtle gradient to ensure text readability -->
+            <div class="absolute inset-0 bg-gradient-to-r from-white/90 via-white/50 to-transparent z-10 mix-blend-overlay"></div>
+            <!-- The Video -->
+            <video id="hero-video" src="assets/raw_files/video_site.mp4.mp4" muted playsinline preload="auto" class="absolute w-full h-full object-cover"></video>
+        </div>
+
+        <!-- Subtle floating element behind text for depth -->
+        <div class="absolute w-[60vh] aspect-square border border-stone-200 rounded-full opacity-40 -top-20 -left-20 z-0 pointer-events-none" id="floating-ring"></div>
+
+        <div class="w-full max-w-[1440px] mx-auto px-6 md:px-16 grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-16 items-center relative z-10 h-full pt-10 md:pt-0">
+            
+            <!-- Left Side: Text Block -->
+            <div class="col-span-1 md:col-span-6 flex flex-col justify-center relative z-20" id="text-block">
+                
+                <h1 class="text-[3.5rem] md:text-[5rem] lg:text-[7rem] font-bold tracking-tighter leading-[0.9] text-stone-900 mb-8 mt-10 md:mt-0">
+                    <div class="overflow-hidden">
+                        <span class="block translate-y-[110%] opacity-0 title-line">Absolute</span>
+                    </div>
+                    <div class="overflow-hidden">
+                        <span class="block translate-y-[110%] opacity-0 title-line text-outline pb-1">Precision.</span>
+                    </div>
+                    <div class="overflow-hidden">
+                        <span class="block translate-y-[110%] opacity-0 title-line">Redefined.</span>
+                    </div>
+                </h1>
+
+                <p class="text-base md:text-lg lg:text-xl font-light leading-relaxed text-stone-500 max-w-[400px] mb-10 opacity-0 translate-y-8 paragraph">
+                    Crafted from a single block of aerospace-grade aluminum. Engineered to disappear into the act of writing, leaving only your ideas behind.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 opacity-0 translate-y-8 buttons w-full sm:w-auto">
+                    <button class="bg-stone-900 text-white px-8 py-4 rounded-full text-sm font-bold uppercase tracking-widest hover:scale-105 hover:bg-black transition-all duration-300 shadow-xl">
+                        Pre-order
+                    </button>
+                    <button class="border border-stone-200 bg-transparent text-stone-900 px-8 py-4 rounded-full text-sm font-bold uppercase tracking-widest hover:border-stone-900 hover:bg-stone-50 transition-colors duration-300">
+                        Watch Film
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- GSAP & Lenis -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.27/bundled/lenis.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Initialize Smooth Scrolling (Lenis)
+            const lenis = new Lenis({
+                duration: 1.2,
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                direction: 'vertical',
+                gestureDirection: 'vertical',
+                smooth: true,
+                mouseMultiplier: 1.2,
+                smoothTouch: false,
+                touchMultiplier: 2,
+            });
+
+            function raf(time) {
+                lenis.raf(time);
+                requestAnimationFrame(raf);
+            }
+            requestAnimationFrame(raf);
+
+            gsap.registerPlugin(ScrollTrigger);
+
+            const video = document.getElementById('hero-video');
+            const videoUrl = video.getAttribute('src');
+
+            // 2. Preload Video Blob for High-Performance Scrubbing
+            fetch(videoUrl)
+                .then(res => res.blob())
+                .then(blob => {
+                    video.src = URL.createObjectURL(blob);
+                    video.load();
+                    video.addEventListener('loadedmetadata', () => initAnimations(video.duration));
+                    if (video.readyState >= 1) initAnimations(video.duration);
+                })
+                .catch(err => {
+                    console.warn("Blob failed, falling back", err);
+                    video.addEventListener('loadedmetadata', () => initAnimations(video.duration));
+                    if (video.readyState >= 1) initAnimations(video.duration);
+                });
+
+            let animationsInitialized = false;
+
+            function initAnimations(duration) {
+                if (animationsInitialized) return;
+                animationsInitialized = true;
+
+                // 3. ENTRANCE ANIMATION (Fade In + Blur In)
+                const tlEnter = gsap.timeline();
+                
+                tlEnter.fromTo('.title-line', {
+                    y: 80,
+                    opacity: 0,
+                    filter: "blur(15px)"
+                }, {
+                    y: 0,
+                    opacity: 1,
+                    filter: "blur(0px)",
+                    duration: 1.2,
+                    stagger: 0.15,
+                    ease: "power4.out"
+                }, 0.2);
+
+                tlEnter.fromTo('.paragraph', {
+                    y: 40,
+                    opacity: 0,
+                    filter: "blur(10px)"
+                }, {
+                    y: 0,
+                    opacity: 1,
+                    filter: "blur(0px)",
+                    duration: 1,
+                    ease: "power3.out"
+                }, 0.6);
+
+                tlEnter.fromTo('.buttons', {
+                    y: 40,
+                    opacity: 0,
+                    filter: "blur(10px)"
+                }, {
+                    y: 0,
+                    opacity: 1,
+                    filter: "blur(0px)",
+                    duration: 1,
+                    ease: "power3.out"
+                }, 0.8);
+
+                gsap.fromTo('#video-container', {
+                    opacity: 0,
+                }, {
+                    opacity: 1,
+                    duration: 1.8,
+                    ease: "power3.out",
+                    delay: 0.3
+                });
+
+
+                // 4. SCROLL-DRIVEN HERO ANIMATION (Pinned Section)
+                let scrollTl = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: "#hero-pin",
+                        start: "top top",
+                        end: "+=3000", // Artificial duration locking the hero for an immersive scrub
+                        scrub: 0.1, // Smooth, snappy interpolation
+                        pin: true,  // Locks the section in place
+                    }
+                });
+
+                // Video Scrubbing Timeline Proxy
+                let proxy = { time: 0 };
+                let isUpdating = false;
+
+                scrollTl.to(proxy, {
+                    time: duration - 0.1,
+                    ease: "none",
+                    duration: 1, // Progresses evenly through the scroll distance
+                    onUpdate: () => {
+                        if (!isUpdating && video.readyState >= 2) {
+                            isUpdating = true;
+                            requestAnimationFrame(() => {
+                                video.currentTime = proxy.time;
+                                isUpdating = false;
+                            });
+                        }
+                    }
+                }, 0);
+                
+                // Text fades out, blurs out, and moves up within the first half of the scroll
+                scrollTl.to('#text-block', {
+                    y: -120,
+                    opacity: 0,
+                    filter: "blur(15px)",
+                    ease: "power2.inOut",
+                    duration: 0.5 
+                }, 0);
+
+                // Video remains perfectly static in the background. Only playback (currentTime) changes via proxy.
+
+                // Minimal background ring moves to contrast the video
+                scrollTl.to('#floating-ring', {
+                    y: 200,
+                    scale: 1.2,
+                    opacity: 0,
+                    ease: "power1.inOut",
+                    duration: 0.8
+                }, 0);
+            }
+        });
+    </script>
+</body>
+</html>
