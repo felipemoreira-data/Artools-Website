@@ -69,9 +69,173 @@
         ::-webkit-scrollbar {
             display: none;
         }
+
+        /* Glass Box Shine Effect */
+        .glass-box {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.1),
+                rgba(255, 255, 255, 0.2),
+                rgba(255, 255, 255, 0.1),
+                transparent
+            );
+            transform: skewX(-20deg);
+            transition: left 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+            pointer-events: none;
+        }
+
+        /* Header Scroll State */
+        #main-header.scrolled {
+            padding-top: 1.25rem;
+            padding-bottom: 1.25rem;
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        #scroll-dot {
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Premium Custom Cursor */
+        #custom-cursor {
+            width: 8px;
+            height: 8px;
+            background-color: #1C1917;
+            border-radius: 50%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease-out;
+        }
+
+        #cursor-follower {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(28, 25, 23, 0.2);
+            border-radius: 50%;
+            position: fixed;
+            top: -16px;
+            left: -16px;
+            pointer-events: none;
+            z-index: 9998;
+            transition: transform 0.3s cubic-bezier(0.19, 1, 0.22, 1), background-color 0.3s, border-color 0.3s;
+        }
+
+        .cursor-hover #cursor-follower {
+            transform: scale(1.5);
+            background-color: rgba(28, 25, 23, 0.05);
+            border-color: rgba(28, 25, 23, 0.4);
+        }
+
+        /* Subtle Noise Overlay */
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 9000;
+            mix-blend-mode: multiply;
+        }
+
+        /* Topic Item Refinement */
+        .feature-item {
+            position: relative;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .feature-item.active {
+            transform: translateX(12px);
+        }
+
+        .feature-item.active .feature-circle {
+            background-color: #1C1917 !important;
+            color: #FFFFFF !important;
+            border-color: #1C1917 !important;
+            transform: scale(1.1);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .feature-item.active .feature-text-title {
+            color: #1C1917 !important;
+            transform: translateX(4px);
+        }
+
+        .feature-active-line {
+            position: absolute;
+            left: 20px; /* Center of the 40px/48px circle */
+            top: 0;
+            width: 1px;
+            height: 0%;
+            background: #1C1917;
+            z-index: 0;
+            transition: height 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
     </style>
 </head>
-<body class="antialiased selection:bg-stone-900 selection:text-white bg-white">
+<body class="antialiased selection:bg-stone-900 selection:text-white bg-white cursor-none">
+
+    <!-- Custom Cursor -->
+    <div id="custom-cursor" class="hidden md:block"></div>
+    <div id="cursor-follower" class="hidden md:block"></div>
+
+    <!-- Noise Texture Overlay -->
+    <div class="noise-overlay"></div>
+
+    <!-- Main Navigation Header -->
+    <header id="main-header" class="fixed top-0 left-0 w-full z-[100] transition-all duration-500 py-8 px-6 md:px-16 flex items-center justify-between pointer-events-none">
+        <!-- Logo -->
+        <div class="flex items-center gap-2 pointer-events-auto cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+            <span class="font-bold tracking-tighter text-2xl text-stone-900">Artools<span class="text-stone-400">.</span></span>
+        </div>
+
+        <!-- Center Nav -->
+        <nav class="hidden md:flex items-center gap-12 pointer-events-auto">
+            <a href="#hero-pin" class="text-[10px] font-mono uppercase tracking-[0.3em] text-stone-400 hover:text-stone-900 transition-colors">Intro</a>
+            <a href="#features-section" class="text-[10px] font-mono uppercase tracking-[0.3em] text-stone-400 hover:text-stone-900 transition-colors">Tech</a>
+            <a href="#testimonials-section" class="text-[10px] font-mono uppercase tracking-[0.3em] text-stone-400 hover:text-stone-900 transition-colors">Proof</a>
+            <a href="#final-cta-section" class="text-[10px] font-mono uppercase tracking-[0.3em] text-stone-400 hover:text-stone-900 transition-colors">Pro</a>
+        </nav>
+
+        <!-- Right Utility -->
+        <div class="flex items-center pointer-events-auto cursor-pointer">
+            <div class="relative group">
+                <svg class="w-5 h-5 text-stone-900 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                </svg>
+                <span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-stone-900 rounded-full border-2 border-white"></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Scroll Progress Indicator -->
+    <div id="scroll-indicator" class="fixed right-8 top-1/2 -translate-y-1/2 z-50 flex flex-col items-center gap-4 hidden md:flex">
+        <span class="text-[9px] font-mono text-stone-300 uppercase tracking-widest rotate-90 mb-8 origin-center">Progress</span>
+        <div class="w-[1px] h-32 bg-stone-100 relative overflow-hidden rounded-full">
+            <div id="scroll-dot" class="absolute top-0 left-0 w-full h-8 bg-stone-900 rounded-full"></div>
+        </div>
+        <span id="scroll-num" class="text-[9px] font-mono text-stone-400 mt-4">01</span>
+    </div>
 
     <!-- The HERO section that will be Pinned -->
     <section class="h-screen w-full relative overflow-hidden bg-white flex items-center" id="hero-pin">
@@ -123,6 +287,333 @@
 
         </div>
     </section>
+
+    <!-- Transition Indicator (Sophisticated Soft Fade) -->
+    <div class="w-full bg-white relative flex flex-col items-center justify-center pt-8 pb-12 z-20">
+        <!-- Soft gradient overlaying the bottom of the video -->
+        <div class="absolute top-0 left-0 w-full h-48 md:h-80 bg-gradient-to-t from-white to-transparent -translate-y-full pointer-events-none"></div>
+        <div class="w-12 h-[1px] bg-stone-300 mb-8 feature-title"></div>
+        <span class="text-[9px] md:text-[10px] font-mono tracking-[0.2em] text-stone-400 uppercase mb-4 feature-title">Scroll to control</span>
+        <div class="w-[1px] h-10 md:h-16 bg-stone-200 feature-title"></div>
+    </div>
+
+    <!-- Second Fold: Architecture Features -->
+    <section class="w-full relative bg-white pb-16 md:pb-24 pt-4 overflow-hidden" id="features-section">
+        <div class="w-full max-w-[1440px] mx-auto px-6 md:px-16 relative z-10">
+            
+            <!-- Section Header (Creative Reference) -->
+            <div class="mb-8 md:mb-10 max-w-4xl relative pt-0">
+                <!-- Big Faded Background Word -->
+                <div class="absolute top-1/2 left-0 md:left-[10%] -translate-y-[60%] -z-10 text-[6rem] md:text-[14rem] font-bold text-stone-50 pointer-events-none select-none tracking-tighter feature-bg-word" style="white-space: nowrap;">
+                    PRECISION
+                </div>
+
+                <!-- Subtitle Indicator -->
+                <div class="flex items-center gap-2 mb-6 feature-title">
+                    <div class="w-1.5 h-1.5 rounded-full bg-stone-300"></div>
+                    <span class="text-xs font-mono tracking-[0.15em] text-stone-400 uppercase">Technology</span>
+                </div>
+
+                <h2 class="text-stone-900 text-[2.8rem] md:text-[4.5rem] font-bold tracking-tighter leading-[1.05] feature-title">
+                    Engenharia Suíça.
+                </h2>
+                <h3 class="text-stone-400 text-[2.8rem] md:text-[4.5rem] font-bold tracking-tighter leading-[1.05] mb-6 feature-title">
+                    Precisão Molecular.
+                </h3>
+                <p class="text-stone-500 text-base md:text-lg font-light leading-relaxed feature-subtitle max-w-2xl">
+                    Não é apenas um instrumento de escrita. É a extensão física do seu intelecto. Forjada meticulosamente a partir de um bloco maciço de alumínio aeroespacial, cada milímetro foi esculpido para desafiar a gravidade e transformar suas ideias em um legado indestrutível.
+                </p>
+            </div>
+
+            <!-- Content Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+                
+                <!-- Left Visual Card -->
+                <div class="col-span-1 lg:col-span-7 relative feature-card">
+                    <div class="absolute inset-0 bg-stone-300/40 rounded-[2rem] md:rounded-[3rem] blur-3xl transform scale-105"></div>
+                    <div class="relative w-full aspect-[4/3] rounded-[2rem] md:rounded-[3rem] overflow-hidden border border-stone-200/50 bg-white shadow-xl group cursor-crosshair">
+                        <div class="absolute inset-0 bg-gradient-to-t from-stone-100/90 via-transparent to-transparent z-10 transition-opacity duration-700 group-hover:opacity-40"></div>
+                        
+                        <!-- High-Tech Image Generated -->
+                        <img src="assets/raw_files/premium_pen_abstract_tech.png" alt="Precisão Interna Abstrata" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-[2s] ease-out opacity-90 mix-blend-multiply hover:mix-blend-normal">
+                        
+                        <!-- HUD Elements overlay -->
+                        <div class="absolute bottom-8 left-8 md:bottom-12 md:left-12 z-20 flex items-center gap-3">
+                            <div class="w-2 h-2 rounded-full bg-stone-900 animate-pulse"></div>
+                            <span class="text-[10px] md:text-xs font-mono tracking-widest text-stone-900 uppercase">Status: Online</span>
+                        </div>
+                        <div class="absolute top-8 right-8 z-20">
+                            <span class="text-[10px] font-mono text-stone-600 border border-stone-300 rounded-full px-3 py-1 bg-white/80 backdrop-blur-sm">v. 2.0.4</span>
+                        </div>
+                        
+                        <!-- Connecting Lines / Overlay Graphics mimicking Neural Architecture -->
+                        <div class="absolute inset-0 z-15 pointer-events-none opacity-30 group-hover:opacity-60 transition-opacity duration-1000">
+                            <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                                <circle cx="50" cy="50" r="20" fill="none" stroke="#1c1917" stroke-width="0.2" stroke-dasharray="2 4" class="animate-[spin-slow_10s_linear_infinite]" />
+                                <circle cx="50" cy="50" r="30" fill="none" stroke="#1c1917" stroke-width="0.1" />
+                                <line x1="50" y1="50" x2="10" y2="20" stroke="#1c1917" stroke-width="0.2" />
+                                <line x1="50" y1="50" x2="80" y2="10" stroke="#1c1917" stroke-width="0.2" />
+                                <line x1="50" y1="50" x2="90" y2="80" stroke="#1c1917" stroke-width="0.2" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right List -->
+                <div class="col-span-1 lg:col-span-5 flex flex-col gap-6 md:gap-10 relative">
+                    
+                    <!-- Vertical Track Line (Background) -->
+                    <div class="absolute left-5 md:left-6 top-0 w-[1px] h-full bg-stone-100 z-0"></div>
+                    <!-- Vertical Progress Line (Active) -->
+                    <div id="feature-progress-line" class="feature-active-line left-5 md:left-6"></div>
+
+                    <!-- Item 1 -->
+                    <div class="feature-item flex gap-4 md:gap-6 group z-10" data-index="0">
+                        <div class="feature-circle flex-shrink-0 w-10 h-10 md:w-12 md:h-12 rounded-full border border-stone-200 flex items-center justify-center text-[10px] md:text-xs font-mono text-stone-500 bg-white group-hover:border-stone-900 group-hover:text-stone-900 transition-all duration-500">01</div>
+                        <div>
+                            <h3 class="feature-text-title text-lg md:text-xl font-semibold text-stone-900 mb-2 transition-all duration-500">Alumínio Aeroespacial</h3>
+                            <p class="text-stone-500 font-light leading-relaxed text-sm group-hover:text-stone-600 transition-colors duration-500">
+                                Usinada a partir de um bloco único de liga aeroespacial, oferecendo resistência extrema com um peso perfeitamente balanceado em sua mão.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="feature-item flex gap-4 md:gap-6 group z-10" data-index="1">
+                        <div class="feature-circle flex-shrink-0 w-10 h-10 md:w-12 md:h-12 rounded-full border border-stone-200 flex items-center justify-center text-[10px] md:text-xs font-mono text-stone-500 bg-white group-hover:border-stone-900 group-hover:text-stone-900 transition-all duration-500">02</div>
+                        <div>
+                            <h3 class="feature-text-title text-lg md:text-xl font-semibold text-stone-900 mb-2 transition-all duration-500">Engenharia Alemã</h3>
+                            <p class="text-stone-500 font-light leading-relaxed text-sm group-hover:text-stone-600 transition-colors duration-500">
+                                Mecanismo interno de altíssima precisão desenhado na Alemanha, garantindo um acionamento suave, silencioso e durabilidade vitalícia.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="feature-item flex gap-4 md:gap-6 group z-10" data-index="2">
+                        <div class="feature-circle flex-shrink-0 w-10 h-10 md:w-12 md:h-12 rounded-full border border-stone-200 flex items-center justify-center text-[10px] md:text-xs font-mono text-stone-500 bg-white group-hover:border-stone-900 group-hover:text-stone-900 transition-all duration-500">03</div>
+                        <div>
+                            <h3 class="feature-text-title text-lg md:text-xl font-semibold text-stone-900 mb-2 transition-all duration-500">Tinta de Ultra-Fluidez</h3>
+                            <p class="text-stone-500 font-light leading-relaxed text-sm group-hover:text-stone-600 transition-colors duration-500">
+                                Nossa fórmula exclusiva com micropartículas garante secagem em 5 milissegundos. Um traço absoluto que nunca falha e acompanha o seu pensamento.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Third Fold: Testimonials Slider -->
+    <section class="w-full relative bg-white py-24 md:py-32 overflow-hidden border-t border-stone-100" id="testimonials-section">
+        <div class="w-full max-w-[1440px] mx-auto px-6 md:px-16 relative z-10">
+            
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 md:mb-24 gap-8 relative">
+                <div class="max-w-2xl relative">
+                    <!-- Big Faded Background Word -->
+                    <div class="absolute top-1/2 left-0 -translate-y-1/2 -z-10 text-[6rem] md:text-[12rem] font-bold text-stone-50 pointer-events-none select-none tracking-tighter testimonials-bg-word" style="white-space: nowrap;">
+                        TRUST
+                    </div>
+                    <h2 class="text-stone-900 text-[3rem] md:text-[4rem] font-bold tracking-tighter leading-none mb-4 testimonial-title">
+                        Testimonials.
+                    </h2>
+                    <p class="text-stone-400 text-lg md:text-xl font-light leading-relaxed testimonial-subtitle">
+                        Pessoas que transformaram sua criatividade com a precisão absoluta da Artools.
+                    </p>
+                </div>
+
+                <!-- Navigation Buttons (Bottom Right of Header area or Absolute position) -->
+                <div class="flex gap-4 items-center self-end md:self-auto">
+                    <button id="prev-testimonial" class="w-12 h-12 md:w-14 md:h-14 rounded-full border border-stone-200 flex items-center justify-center text-stone-400 hover:border-stone-900 hover:text-stone-900 transition-all duration-300 shadow-sm hover:shadow-md">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                    </button>
+                    <button id="next-testimonial" class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-stone-900 flex items-center justify-center text-white hover:bg-black transition-all duration-300 shadow-lg hover:shadow-xl">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Slider Viewport -->
+            <div class="w-full relative testimonial-slider-container">
+                <div class="testimonial-track flex gap-6 md:gap-8 cursor-grab active:cursor-grabbing">
+                    
+                    <!-- Card 1 -->
+                    <div class="testimonial-card flex-shrink-0 w-[85%] md:w-[450px] bg-stone-50/50 border border-stone-100 p-8 md:p-10 rounded-[2rem] hover:bg-white hover:shadow-2xl hover:border-stone-200 transition-all duration-500 group">
+                        <div class="mb-8">
+                            <svg class="w-10 h-10 text-stone-200 group-hover:text-stone-900 transition-colors duration-500" fill="currentColor" viewBox="0 0 32 32"><path d="M10 8v8h6v-8h-6zm12 8h6v-8h-6v8zm-12 6h6v-8h-6v8zm12 0h6v-8h-6v8z" opacity=".2"/><path d="M10 18h6v-8h-6v8zm12 0h6v-8h-6v8z"/></svg>
+                        </div>
+                        <p class="text-stone-700 text-lg md:text-xl font-medium leading-relaxed mb-10">
+                            "A precisão da Artools é cirúrgica. Sinto que meus esboços ganharam uma nova dimensão de controle e fluidez."
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-stone-200 overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-700">
+                                <img src="https://i.pravatar.cc/150?u=artools1" alt="Arthur L.">
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-stone-900 text-sm">Arthur L.</h4>
+                                <span class="text-xs text-stone-400">Designer Industrial</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="testimonial-card flex-shrink-0 w-[85%] md:w-[450px] bg-stone-50/50 border border-stone-100 p-8 md:p-10 rounded-[2rem] hover:bg-white hover:shadow-2xl hover:border-stone-200 transition-all duration-500 group">
+                        <div class="mb-8">
+                            <svg class="w-10 h-10 text-stone-200 group-hover:text-stone-900 transition-colors duration-500" fill="currentColor" viewBox="0 0 32 32"><path d="M10 8v8h6v-8h-6zm12 8h6v-8h-6v8zm-12 6h6v-8h-6v8zm12 0h6v-8h-6v8z" opacity=".2"/><path d="M10 18h6v-8h-6v8zm12 0h6v-8h-6v8z"/></svg>
+                        </div>
+                        <p class="text-stone-700 text-lg md:text-xl font-medium leading-relaxed mb-10">
+                            "O equilíbrio do alumínio aeroespacial é perfeito. Posso desenhar por horas seguidas sem qualquer sinal de fadiga muscular."
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-stone-200 overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-700">
+                                <img src="https://i.pravatar.cc/150?u=artools2" alt="Beatriz M.">
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-stone-900 text-sm">Beatriz M.</h4>
+                                <span class="text-xs text-stone-400">Arquiteta Senior</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="testimonial-card flex-shrink-0 w-[85%] md:w-[450px] bg-stone-50/50 border border-stone-100 p-8 md:p-10 rounded-[2rem] hover:bg-white hover:shadow-2xl hover:border-stone-200 transition-all duration-500 group">
+                        <div class="mb-8">
+                            <svg class="w-10 h-10 text-stone-200 group-hover:text-stone-900 transition-colors duration-500" fill="currentColor" viewBox="0 0 32 32"><path d="M10 8v8h6v-8h-6zm12 8h6v-8h-6v8zm-12 6h6v-8h-6v8zm12 0h6v-8h-6v8z" opacity=".2"/><path d="M10 18h6v-8h-6v8zm12 0h6v-8h-6v8z"/></svg>
+                        </div>
+                        <p class="text-stone-700 text-lg md:text-xl font-medium leading-relaxed mb-10">
+                            "Um mecanismo alemão em uma caneta? É a ferramenta definitiva para quem valoriza a técnica e a engenharia de precisão."
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-stone-200 overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-700">
+                                <img src="https://i.pravatar.cc/150?u=artools3" alt="Claudio R.">
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-stone-900 text-sm">Claudio R.</h4>
+                                <span class="text-xs text-stone-400">Engenheiro Mecânico</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="testimonial-card flex-shrink-0 w-[85%] md:w-[450px] bg-stone-50/50 border border-stone-100 p-8 md:p-10 rounded-[2rem] hover:bg-white hover:shadow-2xl hover:border-stone-200 transition-all duration-500 group">
+                        <div class="mb-8">
+                            <svg class="w-10 h-10 text-stone-200 group-hover:text-stone-900 transition-colors duration-500" fill="currentColor" viewBox="0 0 32 32"><path d="M10 8v8h6v-8h-6zm12 8h6v-8h-6v8zm-12 6h6v-8h-6v8zm12 0h6v-8h-6v8z" opacity=".2"/><path d="M10 18h6v-8h-6v8zm12 0h6v-8h-6v8z"/></svg>
+                        </div>
+                        <p class="text-stone-700 text-lg md:text-xl font-medium leading-relaxed mb-10">
+                            "A fluidez da tinta é algo que nunca vi antes. Não há falhas, apenas um fluxo contínuo que acompanha o meu pensamento."
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-stone-200 overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-700">
+                                <img src="https://i.pravatar.cc/150?u=artools4" alt="Daniela S.">
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-stone-900 text-sm">Daniela S.</h4>
+                                <span class="text-xs text-stone-400">Artista Plástica</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="testimonial-card flex-shrink-0 w-[85%] md:w-[450px] bg-stone-50/50 border border-stone-100 p-8 md:p-10 rounded-[2rem] hover:bg-white hover:shadow-2xl hover:border-stone-200 transition-all duration-500 group">
+                        <div class="mb-8">
+                            <svg class="w-10 h-10 text-stone-200 group-hover:text-stone-900 transition-colors duration-500" fill="currentColor" viewBox="0 0 32 32"><path d="M10 8v8h6v-8h-6zm12 8h6v-8h-6v8zm-12 6h6v-8h-6v8zm12 0h6v-8h-6v8z" opacity=".2"/><path d="M10 18h6v-8h-6v8zm12 0h6v-8h-6v8z"/></svg>
+                        </div>
+                        <p class="text-stone-700 text-lg md:text-xl font-medium leading-relaxed mb-10">
+                            "Design minimalista com alma tecnológica. É, sem dúvida, a peça central da minha mesa de trabalho e coleção."
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-stone-200 overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-700">
+                                <img src="https://i.pravatar.cc/150?u=artools5" alt="Eduardo V.">
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-stone-900 text-sm">Eduardo V.</h4>
+                                <span class="text-xs text-stone-400">Colecionador e Influenciador</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Fourth Fold: Final CTA Section -->
+    <section class="w-full h-screen relative overflow-hidden flex items-center justify-center" id="final-cta-section">
+        
+        <!-- Transition Gradient (White to Transparent) -->
+        <div class="absolute top-0 left-0 w-full h-48 md:h-64 bg-gradient-to-b from-white to-transparent z-20 pointer-events-none"></div>
+
+        <!-- Background Video -->
+        <div class="absolute inset-0 w-full h-full z-0">
+            <div class="absolute inset-0 bg-black/40 z-10"></div>
+            <video src="assets/raw_files/video.mp4" autoplay muted loop playsinline class="w-full h-full object-cover"></video>
+        </div>
+
+        <!-- Glass Box Content -->
+        <div class="relative z-20 w-[90%] max-w-[500px] aspect-square md:aspect-auto md:h-[550px] glass-box bg-black/60 backdrop-blur-2xl border border-white/10 rounded-[3rem] shadow-2xl flex flex-col items-center justify-center p-8 md:p-12 text-center opacity-0 scale-90" id="cta-card">
+            
+            <!-- Logo Icon -->
+            <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center mb-8 shadow-[0_0_40px_rgba(255,255,255,0.3)]">
+                <svg class="w-10 h-10 text-black" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M5 16L3 5L8.5 10L12 4L15.5 10L21 5L19 16H5M19 19C19 19.6 18.6 20 18 20H6C5.4 20 5 19.6 5 19V18H19V19Z" />
+                </svg>
+            </div>
+
+            <!-- Main Heading -->
+            <h2 class="text-white text-[3.5rem] md:text-[4.5rem] font-bold tracking-tighter leading-none mb-2">
+                Artools<span class="font-light text-stone-400">Pro</span>
+            </h2>
+
+            <!-- Divider Line -->
+            <div class="w-16 h-[1px] bg-white/20 my-6"></div>
+
+            <!-- Sub Heading -->
+            <p class="text-stone-400 text-[10px] md:text-xs font-mono tracking-[0.4em] uppercase mb-12">
+                Signature Series • 2026
+            </p>
+
+            <!-- CTA Button -->
+            <button class="bg-white text-black px-10 py-4 rounded-full text-base font-bold hover:scale-105 hover:shadow-[0_0_30px_rgba(255,255,255,0.4)] transition-all duration-500 flex items-center gap-3">
+                Get Early Access
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="w-full bg-white py-12 border-t border-stone-100 relative z-30">
+        <div class="max-w-[1440px] mx-auto px-6 md:px-16 flex flex-col md:flex-row justify-between items-center gap-8">
+            
+            <!-- Logo & Brand -->
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-stone-900 rounded-lg flex items-center justify-center text-white">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20.71,7.04C21.1,6.65 21.1,6 20.71,5.63L18.37,3.29C18,2.9 17.35,2.9 16.96,3.29L15.12,5.12L18.87,8.87M3,17.25V21H6.75L17.81,9.93L14.06,6.18L3,17.25Z" />
+                    </svg>
+                </div>
+                <span class="font-bold tracking-[0.2em] text-sm uppercase text-stone-900">Artools<span class="text-stone-400">.pro</span></span>
+            </div>
+
+            <!-- Footer Links -->
+            <div class="flex gap-10 text-[10px] md:text-xs font-mono text-stone-400 uppercase tracking-[0.3em]">
+                <a href="#" class="hover:text-stone-900 transition-colors">Privacy</a>
+                <a href="#" class="hover:text-stone-900 transition-colors">Terms</a>
+                <a href="#" class="hover:text-stone-900 transition-colors">Support</a>
+            </div>
+
+            <!-- Copyright -->
+            <div class="text-[10px] md:text-xs font-mono text-stone-400 uppercase tracking-[0.1em]">
+                © 2026 Artools Inc. Berlin.
+            </div>
+
+        </div>
+    </footer>
 
     <!-- GSAP & Lenis -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
@@ -275,6 +766,323 @@
                     ease: "power1.inOut",
                     duration: 0.8
                 }, 0);
+
+                // 5. SECOND FOLD (Features Section) ANIMATIONS
+                const featuresTl = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: "#features-section",
+                        start: "top 75%", // Starts animation when section is 25% visible
+                        end: "top 20%",
+                        toggleActions: "play none none reverse" // Plays on scroll down, reverses on scroll up
+                    }
+                });
+
+                featuresTl.fromTo('.feature-bg-word', {
+                    x: -100,
+                    opacity: 0,
+                    filter: "blur(20px)"
+                }, {
+                    x: 0,
+                    opacity: 1,
+                    filter: "blur(0px)",
+                    duration: 1.5,
+                    ease: "power2.out"
+                }, 0);
+
+                featuresTl.fromTo('.feature-title', {
+                    y: 50,
+                    opacity: 0,
+                    filter: "blur(10px)"
+                }, {
+                    y: 0,
+                    opacity: 1,
+                    filter: "blur(0px)",
+                    duration: 1,
+                    stagger: 0.1,
+                    ease: "power3.out"
+                }, 0.2);
+
+                featuresTl.fromTo('.feature-card', {
+                    x: -40,
+                    opacity: 0,
+                    filter: "blur(15px)"
+                }, {
+                    x: 0,
+                    opacity: 1,
+                    filter: "blur(0px)",
+                    duration: 1.2,
+                    ease: "power3.out"
+                }, 0.3);
+
+                featuresTl.fromTo('.feature-item', {
+                    x: 40,
+                    opacity: 0,
+                    filter: "blur(10px)"
+                }, {
+                    x: 0,
+                    opacity: 1,
+                    filter: "blur(0px)",
+                    duration: 1,
+                    stagger: 0.15,
+                    ease: "power3.out"
+                }, 0.5);
+
+                // 5.5. FEATURE TOPICS ACTIVE STATE TRACKING
+                const featureItems = document.querySelectorAll('.feature-item');
+                const progressLine = document.getElementById('feature-progress-line');
+                
+                featureItems.forEach((item, index) => {
+                    ScrollTrigger.create({
+                        trigger: item,
+                        start: "top 65%",
+                        end: "bottom 35%",
+                        onEnter: () => {
+                            featureItems.forEach(i => i.classList.remove('active'));
+                            item.classList.add('active');
+                            const targetHeight = item.offsetTop + (item.offsetHeight / 2);
+                            gsap.to(progressLine, { height: targetHeight, duration: 0.8, ease: "expo.out" });
+                        },
+                        onEnterBack: () => {
+                            featureItems.forEach(i => i.classList.remove('active'));
+                            item.classList.add('active');
+                            const targetHeight = item.offsetTop + (item.offsetHeight / 2);
+                            gsap.to(progressLine, { height: targetHeight, duration: 0.8, ease: "expo.out" });
+                        }
+                    });
+                });
+
+
+                // 6. THIRD FOLD (Testimonials Section) ANIMATIONS
+                const testimonialsTl = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: "#testimonials-section",
+                        start: "top 75%",
+                        end: "top 20%",
+                        toggleActions: "play none none reverse"
+                    }
+                });
+
+                testimonialsTl.fromTo('.testimonials-bg-word', {
+                    x: 100,
+                    opacity: 0,
+                    filter: "blur(20px)"
+                }, {
+                    x: 0,
+                    opacity: 1,
+                    filter: "blur(0px)",
+                    duration: 1.5,
+                    ease: "power2.out"
+                }, 0);
+
+                testimonialsTl.fromTo('.testimonial-title', {
+                    y: 50,
+                    opacity: 0,
+                    filter: "blur(10px)"
+                }, {
+                    y: 0,
+                    opacity: 1,
+                    filter: "blur(0px)",
+                    duration: 1,
+                    ease: "power3.out"
+                }, 0.2);
+
+                testimonialsTl.fromTo('.testimonial-subtitle', {
+                    y: 30,
+                    opacity: 0,
+                    filter: "blur(10px)"
+                }, {
+                    y: 0,
+                    opacity: 1,
+                    filter: "blur(0px)",
+                    duration: 1,
+                    ease: "power3.out"
+                }, 0.4);
+
+                testimonialsTl.fromTo('.testimonial-card', {
+                    y: 60,
+                    opacity: 0,
+                    filter: "blur(15px)"
+                }, {
+                    y: 0,
+                    opacity: 1,
+                    filter: "blur(0px)",
+                    duration: 1,
+                    stagger: 0.1,
+                    ease: "power3.out"
+                }, 0.6);
+
+
+                // 7. CYCLIC SLIDER LOGIC
+                const track = document.querySelector('.testimonial-track');
+                const cards = gsap.utils.toArray('.testimonial-card');
+                const nextBtn = document.getElementById('next-testimonial');
+                const prevBtn = document.getElementById('prev-testimonial');
+
+                let currentIndex = 0;
+                let isAnimating = false;
+
+                function getMoveAmount() {
+                    const cardWidth = cards[0].offsetWidth;
+                    const gap = parseInt(window.getComputedStyle(track).gap) || 0;
+                    return cardWidth + gap;
+                }
+
+                function moveSlider(direction) {
+                    if (isAnimating) return;
+                    isAnimating = true;
+
+                    const moveAmount = getMoveAmount();
+
+                    if (direction === 1) {
+                        // Move Next
+                        gsap.to(track, {
+                            x: `-=${moveAmount}`,
+                            duration: 0.8,
+                            ease: "expo.inOut",
+                            onComplete: () => {
+                                track.appendChild(track.firstElementChild);
+                                gsap.set(track, { x: 0 });
+                                isAnimating = false;
+                            }
+                        });
+                    } else {
+                        // Move Prev
+                        track.prepend(track.lastElementChild);
+                        gsap.set(track, { x: `-=${moveAmount}` });
+                        gsap.to(track, {
+                            x: 0,
+                            duration: 0.8,
+                            ease: "expo.inOut",
+                            onComplete: () => {
+                                isAnimating = false;
+                            }
+                        });
+                    }
+                }
+
+                nextBtn.addEventListener('click', () => moveSlider(1));
+                prevBtn.addEventListener('click', () => moveSlider(-1));
+
+                // 8. FINAL CTA ANIMATIONS
+                gsap.fromTo('#cta-card', {
+                    scale: 0.8,
+                    opacity: 0,
+                    filter: "blur(20px)"
+                }, {
+                    scale: 1,
+                    opacity: 1,
+                    filter: "blur(0px)",
+                    duration: 1.5,
+                    ease: "power4.out",
+                    scrollTrigger: {
+                        trigger: "#final-cta-section",
+                        start: "top 60%",
+                        toggleActions: "play none none reverse"
+                    }
+                });
+
+                // 9. HEADER & SCROLL INDICATOR LOGIC
+                
+                // Header Background Toggle
+                window.addEventListener('scroll', () => {
+                    const header = document.getElementById('main-header');
+                    if (window.scrollY > 80) {
+                        header.classList.add('scrolled');
+                    } else {
+                        header.classList.remove('scrolled');
+                    }
+                });
+
+                // Vertical Scroll Indicator Sync
+                gsap.to('#scroll-dot', {
+                    y: 128 - 32, // Track height (128px) minus bar height (32px)
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: "body",
+                        start: "top top",
+                        end: "bottom bottom",
+                        scrub: 0.1,
+                        onUpdate: (self) => {
+                            const totalSections = 4;
+                            const progress = self.progress;
+                            const sectionNum = Math.min(totalSections, Math.ceil(progress * totalSections) || 1);
+                            document.getElementById('scroll-num').innerText = `0${sectionNum}`;
+                        }
+                    }
+                });
+
+                // 10. PREMIUM REFINEMENTS (Cursor, Parallax, Tilt)
+
+                // Custom Cursor Movement
+                const cursor = document.getElementById('custom-cursor');
+                const follower = document.getElementById('cursor-follower');
+                
+                document.addEventListener('mousemove', (e) => {
+                    gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0, ease: "none" });
+                    gsap.to(follower, { x: e.clientX, y: e.clientY, duration: 0.5, ease: "power2.out" });
+                });
+
+                document.querySelectorAll('button, a, .cursor-pointer, .feature-card, .testimonial-card').forEach(el => {
+                    el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+                    el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+                });
+
+                // Background Parallax Words
+                gsap.to('.feature-bg-word', {
+                    y: 150,
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: "#features-section",
+                        start: "top bottom",
+                        end: "bottom top",
+                        scrub: true
+                    }
+                });
+
+                gsap.to('.testimonials-bg-word', {
+                    y: 100,
+                    x: -50,
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: "#testimonials-section",
+                        start: "top bottom",
+                        end: "bottom top",
+                        scrub: true
+                    }
+                });
+
+                // 3D Tilt Effect for Feature Card
+                const tiltCard = document.querySelector('.feature-card');
+                if (tiltCard) {
+                    tiltCard.addEventListener('mousemove', (e) => {
+                        const rect = tiltCard.getBoundingClientRect();
+                        const x = e.clientX - rect.left;
+                        const y = e.clientY - rect.top;
+                        const centerX = rect.width / 2;
+                        const centerY = rect.height / 2;
+                        const rotateX = (y - centerY) / 20;
+                        const rotateY = (centerX - x) / 20;
+                        
+                        gsap.to(tiltCard.querySelector('.relative'), {
+                            rotateX: rotateX,
+                            rotateY: rotateY,
+                            scale: 1.02,
+                            duration: 0.5,
+                            ease: "power2.out"
+                        });
+                    });
+
+                    tiltCard.addEventListener('mouseleave', () => {
+                        gsap.to(tiltCard.querySelector('.relative'), {
+                            rotateX: 0,
+                            rotateY: 0,
+                            scale: 1,
+                            duration: 0.8,
+                            ease: "elastic.out(1, 0.5)"
+                        });
+                    });
+                }
+
             }
         });
     </script>
