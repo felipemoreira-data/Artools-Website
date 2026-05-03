@@ -1,0 +1,162 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #FFFFFF;
+    color: #1C1917;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* Lenis smooth scrolling base styles */
+html.lenis, html.lenis body {
+    height: auto;
+}
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+    overflow: hidden;
+}
+.lenis.lenis-scrolling iframe {
+    pointer-events: none;
+}
+
+/* Outline Text Style for Typography */
+.text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px #1C1917;
+}
+
+@media (min-width: 768px) {
+    .text-outline {
+        -webkit-text-stroke: 2.5px #1C1917;
+    }
+}
+
+/* Hide Scrollbar for clean UI */
+::-webkit-scrollbar {
+    display: none;
+}
+
+/* Glass Box Shine Effect */
+.glass-box {
+    position: relative;
+    overflow: hidden;
+}
+
+.glass-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.1),
+        rgba(255, 255, 255, 0.2),
+        rgba(255, 255, 255, 0.1),
+        transparent
+    );
+    transform: skewX(-20deg);
+    transition: left 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+    pointer-events: none;
+}
+
+/* Header Scroll State */
+#main-header.scrolled {
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+#scroll-dot {
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Premium Custom Cursor */
+#custom-cursor {
+    width: 8px;
+    height: 8px;
+    background-color: #1C1917;
+    border-radius: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease-out;
+}
+
+#cursor-follower {
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(28, 25, 23, 0.2);
+    border-radius: 50%;
+    position: fixed;
+    top: -16px;
+    left: -16px;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.3s cubic-bezier(0.19, 1, 0.22, 1), background-color 0.3s, border-color 0.3s;
+}
+
+.cursor-hover #cursor-follower {
+    transform: scale(1.5);
+    background-color: rgba(28, 25, 23, 0.05);
+    border-color: rgba(28, 25, 23, 0.4);
+}
+
+/* Subtle Noise Overlay */
+.noise-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://grainy-gradients.vercel.app/noise.svg');
+    opacity: 0.05;
+    pointer-events: none;
+    z-index: 9000;
+    mix-blend-mode: multiply;
+}
+
+/* Topic Item Refinement */
+.feature-item {
+    position: relative;
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.feature-item.active {
+    transform: translateX(12px);
+}
+
+.feature-item.active .feature-circle {
+    background-color: #1C1917 !important;
+    color: #FFFFFF !important;
+    border-color: #1C1917 !important;
+    transform: scale(1.1);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.feature-item.active .feature-text-title {
+    color: #1C1917 !important;
+    transform: translateX(4px);
+}
+
+.feature-active-line {
+    position: absolute;
+    left: 20px; /* Center of the 40px/48px circle */
+    top: 0;
+    width: 1px;
+    height: 0%;
+    background: #1C1917;
+    z-index: 0;
+    transition: height 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
